@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharira Maharani — Portofolio Teknik Informatika & Asisten Lab SEIC</title>
+
+  <!-- Tipografi: Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: '#0071E3',
+              hover: '#0062C4',
+              soft: 'rgba(0, 113, 227, 0.12)',
+            },
+            mint: '#10B981',
+            amber: '#F59E0B',
+          },
+          borderRadius: {
+            bento: '28px',
+            'bento-sm': '18px',
+          },
+          boxShadow: {
+            bento: '0 4px 24px -4px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            'bento-hover': '0 18px 38px -10px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.05)',
+            'bento-dark': '0 10px 30px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Permukaan Bento dengan kilau spotlight halus mengikuti kursor */
+    .bento-card {
+      position: relative;
+      border-radius: 28px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        520px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+        var(--spotlight-color, rgba(0, 113, 227, 0.07)),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bento-interactive:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Animasi masuk bertahap (subtle spring reveal) */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bento-reveal {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Custom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] dark:bg-[#0B0C0E] dark:text-[#F5F5F7] antialiased selection:bg-[#0071E3] selection:text-white transition-colors duration-300">
+
+  <!-- ==================== STICKY TOP NAVIGATION DOCK ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#F5F5F7]/80 dark:bg-[#0B0C0E]/80 border-b border-black/[0.06] dark:border-white/[0.08] transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-8 h-8 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] font-mono text-xs font-semibold flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+          SM
+        </span>
+        <div class="truncate">
+          <span class="font-semibold text-sm sm:text-base tracking-tight">Sharira Maharani</span>
+          <span class="hidden md:inline-block ml-2 font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6]">/ INFORMATIKA · SEIC LAB</span>
+        </div>
+      </a>
+
+      <!-- Quick Section Links (Desktop) -->
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-1 bg-black/[0.04] dark:bg-white/[0.06] p-1 rounded-full border border-black/[0.05] dark:border-white/[0.06]">
+        <a href="#profil" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#424245] dark:text-[#C7C7CC] hover:text-[#1D1D1F] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">Profil</a>
+        <a href="#pengalaman" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#424245] dark:text-[#C7C7CC] hover:text-[#1D1D1F] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">Pengalaman</a>
+        <a href="#inisiatif" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#424245] dark:text-[#C7C7CC] hover:text-[#1D1D1F] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">Karya &amp; Inisiatif</a>
+        <a href="#keahlian" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#424245] dark:text-[#C7C7CC] hover:text-[#1D1D1F] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">Keahlian</a>
+        <a href="#kontak" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#424245] dark:text-[#C7C7CC] hover:text-[#1D1D1F] dark:hover:text-white hover:bg-white dark:hover:bg-white/10 transition-all">Kontak</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + CTA -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ganti mode terang atau gelap"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#16181D] text-[#1D1D1F] dark:text-[#F5F5F7] border border-black/[0.08] dark:border-white/[0.12] shadow-sm hover:border-[#0071E3]/50 transition-all active:scale-95"
+        >
+          <span id="theme-icon" class="text-sm leading-none">☀️</span>
+          <span id="theme-label" class="hidden sm:inline font-mono">Terang</span>
+        </button>
+
+        <a
+          href="#kontak"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#0071E3] hover:bg-[#0062C4] text-white shadow-sm transition-all active:scale-95"
+        >
+          <span>Hubungi</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN BENTO WORKSPACE ==================== -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6">
+
+    <!-- ==================== ROW 1: HERO & KEY METRICS BENTO ==================== -->
+    <section id="profil" aria-label="Ringkasan Profil dan Pencapaian" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+      <!-- Kartu Utama Hero (7 Kolom) -->
+      <div class="lg:col-span-7 bento-card bento-reveal bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-6 sm:p-8 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#0071E3]/10 text-[#0071E3] dark:text-[#5AC8FA] border border-[#0071E3]/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Asisten Laboratorium SEIC · IT-PLN
+            </span>
+            <span class="font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6]">Jakarta Barat, 11750</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-[1.12] text-[#1D1D1F] dark:text-white pt-1">
+            Sharira Maharani
+          </h1>
+
+          <p class="text-base sm:text-[17px] font-medium text-[#3A3A3C] dark:text-[#D1D1D6] leading-relaxed">
+            Mahasiswa <span class="text-[#0071E3] dark:text-[#5AC8FA] font-semibold">S1 Teknik Informatika</span> Institut Teknologi PLN yang memadukan ketelitian rekayasa perangkat lunak, bimbingan praktikum teknis, analisis data, dan komunikasi strategis.
+          </p>
+
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-2xl">
+            Berpengalaman mendampingi 100+ mahasiswa dalam sesi praktikum rekayasa perangkat lunak &amp; sistem cerdas, mengelola operasional laboratorium teknis, serta mendukung akuisisi dan pendataan calon mahasiswa baru (PMB).
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="#pengalaman" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 transition-all active:scale-95">
+              Jelajahi Pengalaman
+            </a>
+            <a href="#inisiatif" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-black/[0.04] dark:bg-white/[0.07] text-[#1D1D1F] dark:text-white hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-all active:scale-95">
+              Lihat Karya &amp; Inisiatif
+            </a>
+          </div>
+          <span class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">ID (Native) · EN (A2)</span>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan Bento: IPK Animasi + Mentorship + Lokasi & Kontak Cepat (5 Kolom) -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
+
+        <!-- Sub-baris atas: IPK Counter & 100+ Mahasiswa -->
+        <div class="grid grid-cols-2 gap-4 sm:gap-5">
+          <!-- Animated GPA Card -->
+          <div class="bento-card bento-reveal bg-gradient-to-br from-[#0071E3] to-[#0055B3] text-white shadow-bento p-5 flex flex-col justify-between" style="animation-delay: 60ms;">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-white/80">IPK Akademik</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-white/15">2024–2028</span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl sm:text-4xl font-bold tracking-tight font-mono">
+                <span id="gpa-counter">3.95</span><span class="text-base font-normal text-white/75">/4.00</span>
+              </div>
+              <p class="text-xs text-white/85 mt-1 leading-snug">S1 Teknik Informatika, Institut Teknologi PLN</p>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+              <div class="h-full w-[98.75%] bg-white rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- Mentorship Impact Card -->
+          <div class="bento-card bento-reveal bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-5 flex flex-col justify-between" style="animation-delay: 110ms;">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6]">Bimbingan Lab</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </div>
+            <div class="my-3">
+              <div class="text-3xl sm:text-4xl font-bold tracking-tight font-mono text-[#1D1D1F] dark:text-white">
+                <span id="mentee-counter">100</span><span class="text-emerald-600 dark:text-emerald-400">+</span>
+              </div>
+              <p class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1 leading-snug">Mahasiswa dibimbing pada praktikum RPL &amp; Sistem Cerdas</p>
+            </div>
+            <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400">SEIC Lab · Aktif</span>
+          </div>
+        </div>
+
+        <!-- Kartu Kontak Cepat & Lokasi (One-Click Copy) -->
+        <div class="bento-card bento-reveal bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-5 flex flex-col justify-between space-y-3" style="animation-delay: 160ms;">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">KONTAK LANGSUNG · JAKARTA BARAT</span>
+            <span id="live-wib-clock" class="font-mono text-xs text-[#0071E3] dark:text-[#5AC8FA]">--:-- WIB</span>
+          </div>
+
+          <div class="space-y-2">
+            <!-- Copy Email -->
+            <button
+              type="button"
+              data-copy="shariramaharani@gmail.com"
+              data-label="Email"
+              class="copy-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] hover:bg-[#EAEAEF] dark:hover:bg-white/[0.09] border border-black/[0.05] dark:border-white/[0.07] text-left transition-all active:scale-[0.99]"
+            >
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase text-[#6E6E73] dark:text-[#A1A1A6]">Email</div>
+                <div class="text-xs sm:text-sm font-medium truncate text-[#1D1D1F] dark:text-white">shariramaharani@gmail.com</div>
+              </div>
+              <span class="copy-badge font-mono text-[11px] px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2128] text-[#1D1D1F] dark:text-white border border-black/[0.08] dark:border-white/[0.1] shrink-0">
+                Salin
+              </span>
+            </button>
+
+            <!-- Copy Phone -->
+            <button
+              type="button"
+              data-copy="+62895603011414"
+              data-label="Nomor Telepon"
+              class="copy-btn w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] hover:bg-[#EAEAEF] dark:hover:bg-white/[0.09] border border-black/[0.05] dark:border-white/[0.07] text-left transition-all active:scale-[0.99]"
+            >
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase text-[#6E6E73] dark:text-[#A1A1A6]">Telepon / WhatsApp</div>
+                <div class="text-xs sm:text-sm font-medium font-mono truncate text-[#1D1D1F] dark:text-white">+62895603011414</div>
+              </div>
+              <span class="copy-badge font-mono text-[11px] px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2128] text-[#1D1D1F] dark:text-white border border-black/[0.08] dark:border-white/[0.1] shrink-0">
+                Salin
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROW 2: PENGALAMAN & PENDIDIKAN (FILTERABLE BENTO) ==================== -->
+    <section id="pengalaman" aria-labelledby="heading-pengalaman" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-[#0071E3] dark:text-[#5AC8FA]">Jejak Profesional &amp; Akademik</span>
+          <h2 id="heading-pengalaman" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">Pengalaman &amp; Pendidikan</h2>
+        </div>
+
+        <!-- Filter Pills Pengalaman -->
+        <div id="exp-filter-pills" role="tablist" aria-label="Filter pengalaman" class="inline-flex flex-wrap items-center gap-1.5 bg-white dark:bg-[#14161B] p-1.5 rounded-full border border-black/[0.06] dark:border-white/[0.08] shadow-sm self-start sm:self-auto">
+          <button type="button" role="tab" aria-selected="true" data-exp-filter="all" class="exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] transition-all">
+            Semua
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-exp-filter="lab" class="exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Laboratorium
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-exp-filter="outreach" class="exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Admisi &amp; Komunikasi
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-exp-filter="education" class="exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Pendidikan
+          </button>
+        </div>
+      </div>
+
+      <!-- Bento Grid Pengalaman -->
+      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Diisi secara dinamis & interaktif via JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== ROW 3: KARYA & INISIATIF UNGGULAN (FILTER + MODAL INSPECTION) ==================== -->
+    <section id="inisiatif" aria-labelledby="heading-inisiatif" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Inisiatif &amp; Praktik Terukur</span>
+          <h2 id="heading-inisiatif" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">Karya &amp; Inisiatif Utama</h2>
+        </div>
+
+        <!-- Filter Pills Karya & Inisiatif -->
+        <div id="work-filter-pills" role="tablist" aria-label="Filter karya dan inisiatif" class="inline-flex flex-wrap items-center gap-1.5 bg-white dark:bg-[#14161B] p-1.5 rounded-full border border-black/[0.06] dark:border-white/[0.08] shadow-sm self-start sm:self-auto">
+          <button type="button" role="tab" aria-selected="true" data-work-filter="all" class="work-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0071E3] text-white transition-all">
+            Semua (4)
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-work-filter="mentorship" class="work-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Mentorship &amp; Lab
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-work-filter="data" class="work-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Data &amp; Evaluasi
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-work-filter="admissions" class="work-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+            Admisi PMB
+          </button>
+        </div>
+      </div>
+
+      <div id="initiatives-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Diisi secara dinamis via JavaScript dengan tombol inspeksi detail -->
+      </div>
+    </section>
+
+    <!-- ==================== ROW 4: INTERACTIVE SKILL & LAB FOCUS + CERTIFICATIONS ==================== -->
+    <section id="keahlian" aria-labelledby="heading-keahlian" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+
+      <!-- Interactive Skill & Lab Focus Switcher (7 Kolom) -->
+      <div class="lg:col-span-7 bento-card bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-6 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-[#0071E3] dark:text-[#5AC8FA]">Kompetensi Inti</span>
+              <h2 id="heading-keahlian" class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">Keahlian Teknis &amp; Interpersonal</h2>
+            </div>
+
+            <!-- Switcher Fokus -->
+            <div class="inline-flex p-1 rounded-full bg-[#F5F5F7] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07]">
+              <button type="button" id="focus-tab-tech" data-focus="tech" class="focus-switch px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#1D2027] text-[#1D1D1F] dark:text-white shadow-sm transition-all">
+                Teknis &amp; Lab
+              </button>
+              <button type="button" id="focus-tab-core" data-focus="core" class="focus-switch px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all">
+                Kolaborasi &amp; Analitis
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Fokus Aktif -->
+          <div id="skill-focus-banner" class="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06] text-xs sm:text-sm text-[#424245] dark:text-[#C7C7CC] leading-relaxed">
+            <!-- Diperbarui oleh JS -->
+          </div>
+
+          <!-- Daftar Pill Kompetensi -->
+          <div id="skill-pills-container" class="flex flex-wrap gap-2">
+            <!-- Diperbarui oleh JS -->
+          </div>
+        </div>
+
+        <!-- Detail Kompetensi Terpilih -->
+        <div id="skill-detail-box" class="p-4 rounded-2xl bg-[#0071E3]/[0.06] dark:bg-[#0071E3]/15 border border-[#0071E3]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#0071E3] dark:text-[#5AC8FA]">Fokus Terpilih</div>
+            <div id="selected-skill-title" class="text-sm font-semibold text-[#1D1D1F] dark:text-white mt-0.5">Laboratory Procedures</div>
+          </div>
+          <p id="selected-skill-desc" class="text-xs text-[#424245] dark:text-[#C7C7CC] sm:max-w-md">
+            Penyusunan dan pelaksanaan prosedur standar praktikum untuk memastikan kelancaran sesi teknis di laboratorium.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sertifikasi & Bahasa (5 Kolom) -->
+      <div class="lg:col-span-5 bento-card bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-6 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400">Kredensial &amp; Bahasa</span>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] dark:text-white mt-0.5">Lisensi &amp; Kemampuan Bahasa</h3>
+          </div>
+
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06]">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold text-[#1D1D1F] dark:text-white">Microsoft Office Specialist</div>
+                  <div class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">Microsoft Word 2019 License</div>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-medium shrink-0">MOS</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06]">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold text-[#1D1D1F] dark:text-white">Basic English Education Standardization</div>
+                  <div class="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">BEES Licence</div>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#0071E3]/15 text-[#0071E3] dark:text-[#5AC8FA] font-medium shrink-0">BEES</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bahasa -->
+        <div class="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6]">Bahasa</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06]">
+              <div class="text-xs font-semibold text-[#1D1D1F] dark:text-white">Bahasa Indonesia</div>
+              <div class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">Native / Fasih</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.06]">
+              <div class="text-xs font-semibold text-[#1D1D1F] dark:text-white">Bahasa Inggris</div>
+              <div class="font-mono text-[11px] text-[#0071E3] dark:text-[#5AC8FA] mt-0.5">A2 (Elementary)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROW 5: INTERACTIVE CONTACT COMPOSER BENTO ==================== -->
+    <section id="kontak" aria-labelledby="heading-kontak" class="bento-card bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento dark:shadow-bento-dark p-6 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Informasi Kontak Kiri (5 Kolom) -->
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-wider text-[#0071E3] dark:text-[#5AC8FA]">Mari Terhubung</span>
+          <h2 id="heading-kontak" class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">
+            Diskusi Akademik, Magang, atau Kolaborasi
+          </h2>
+          <p class="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+            Terbuka untuk peluang kolaborasi proyek informatika, asisten praktikum/riset, program magang, maupun komunikasi terkait kegiatan kampus dan admisi.
+          </p>
+
+          <div class="pt-2 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center gap-3 text-[#3A3A3C] dark:text-[#D1D1D6]">
+              <span class="w-8 h-8 rounded-full bg-[#0071E3]/10 text-[#0071E3] dark:text-[#5AC8FA] flex items-center justify-center font-mono text-xs shrink-0">@</span>
+              <a href="mailto:shariramaharani@gmail.com" class="hover:underline font-medium truncate">shariramaharani@gmail.com</a>
+            </div>
+            <div class="flex items-center gap-3 text-[#3A3A3C] dark:text-[#D1D1D6]">
+              <span class="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-mono text-xs shrink-0">#</span>
+              <a href="tel:+62895603011414" class="hover:underline font-mono">0895-6030-11414 (+62895603011414)</a>
+            </div>
+            <div class="flex items-center gap-3 text-[#3A3A3C] dark:text-[#D1D1D6]">
+              <span class="w-8 h-8 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-white flex items-center justify-center font-mono text-xs shrink-0">⌖</span>
+              <span>Jakarta Barat, 11750, Indonesia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composer Formulir Kanan (7 Kolom) -->
+        <div class="lg:col-span-7">
+          <form id="contact-composer-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1.5">Nama Lengkap *</label>
+                <input
+                  id="sender-name"
+                  type="text"
+                  required
+                  placeholder="Contoh: Raka Pratama"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.1] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/20 outline-none text-sm text-[#1D1D1F] dark:text-white transition-all"
+                />
+              </div>
+              <div>
+                <label for="sender-email" class="block font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1.5">Alamat Email *</label>
+                <input
+                  id="sender-email"
+                  type="email"
+                  required
+                  placeholder="nama@institusi.ac.id"
+                  class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.1] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/20 outline-none text-sm text-[#1D1D1F] dark:text-white transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="inquiry-topic" class="block font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1.5">Topik Pesan</label>
+              <select
+                id="inquiry-topic"
+                class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.1] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/20 outline-none text-sm text-[#1D1D1F] dark:text-white transition-all"
+              >
+                <option value="Kolaborasi Proyek & Akademik">Kolaborasi Proyek &amp; Akademik</option>
+                <option value="Peluang Magang / Internship">Peluang Magang / Internship</option>
+                <option value="Asistensi Praktikum & Riset">Asistensi Praktikum &amp; Riset</option>
+                <option value="Informasi Admisi & Kampus">Informasi Admisi &amp; Kampus</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sender-message" class="block font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-1.5">Pesan *</label>
+              <textarea
+                id="sender-message"
+                rows="4"
+                required
+                placeholder="Tuliskan konteks singkat, jadwal, atau detail yang ingin didiskusikan..."
+                class="w-full px-4 py-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.05] border border-black/[0.07] dark:border-white/[0.1] focus:border-[#0071E3] focus:ring-2 focus:ring-[#0071E3]/20 outline-none text-sm text-[#1D1D1F] dark:text-white resize-none transition-all"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">Pesan akan disiapkan untuk dikirim ke shariramaharani@gmail.com</span>
+              <button
+                type="submit"
+                class="px-6 py-3 rounded-full text-sm font-semibold bg-[#0071E3] hover:bg-[#0062C4] text-white shadow-sm transition-all active:scale-95"
+              >
+                Kirim Pesan →
+              </button>
+            </div>
+          </form>
+
+          <!-- Status Konfirmasi Pesan -->
+          <div id="contact-confirmation" class="hidden p-5 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-sm">
+              <span>✓</span>
+              <span>Pesan Siap Dikirim</span>
+            </div>
+            <p id="confirmation-summary" class="text-xs sm:text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-relaxed"></p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a id="mailto-dispatch-link" href="mailto:shariramaharani@gmail.com" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-all">
+                Buka Aplikasi Email ↗
+              </a>
+              <button type="button" id="reset-composer-btn" class="px-4 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1E2128] text-[#1D1D1F] dark:text-white border border-black/[0.08] dark:border-white/[0.12] transition-all">
+                Tulis Pesan Baru
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="pt-2 pb-8 px-1 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6]">
+      <div>© <span id="footer-year">2026</span> Sharira Maharani · Teknik Informatika, Institut Teknologi PLN</div>
+      <div>Jakarta Barat, Indonesia</div>
+    </footer>
+  </main>
+
+  <!-- ==================== DETAIL INSPECTION MODAL ==================== -->
+  <div
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm transition-opacity"
+  >
+    <div id="modal-panel" class="w-full max-w-xl rounded-[28px] bg-white dark:bg-[#16181E] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl p-6 sm:p-7 space-y-5 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-tag" class="inline-block font-mono text-[11px] px-3 py-1 rounded-full bg-[#0071E3]/10 text-[#0071E3] dark:text-[#5AC8FA] font-medium">
+            DETAIL
+          </span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold tracking-tight text-[#1D1D1F] dark:text-white mt-2">
+            Judul Detail
+          </h3>
+          <p id="modal-subtitle" class="font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-1">
+            Subjudul
+          </p>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Tutup modal detail"
+          class="w-9 h-9 rounded-full bg-[#F5F5F7] dark:bg-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.15] text-[#1D1D1F] dark:text-white flex items-center justify-center text-sm font-semibold shrink-0 transition-all"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p id="modal-description" class="text-sm text-[#3A3A3C] dark:text-[#D1D1D6] leading-relaxed"></p>
+
+      <div class="space-y-2">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6]">Poin Utama &amp; Kontribusi</div>
+        <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm text-[#3A3A3C] dark:text-[#D1D1D6]"></ul>
+      </div>
+
+      <div id="modal-competencies" class="flex flex-wrap gap-1.5 pt-1"></div>
+
+      <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex justify-end">
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 transition-all"
+        >
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-full bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] text-xs font-mono font-medium shadow-lg"
+  >
+    Tersalin ke papan klip
+  </div>
+
+  <!-- ==================== INTERACTIVE APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== DATA PENGALAMAN & PENDIDIKAN ==================== */
+      const experienceItems = [
+        {
+          id: 'exp-seic-lab',
+          category: 'lab',
+          categoryLabel: 'Asisten Laboratorium',
+          period: 'Sept 2025 – Sekarang',
+          role: 'Laboratory Assistant',
+          organization: 'Software Engineering and Intelligent Computing Laboratory',
+          location: 'Jakarta Barat, Indonesia',
+          summary:
+            'Mengkoordinasikan persiapan modul praktikum, mengelola lingkungan lab teknis, serta membimbing 100+ mahasiswa dalam rekayasa perangkat lunak dan sistem cerdas.',
+          highlights: [
+            'Membimbing 100+ mahasiswa dalam sesi praktikum rekayasa perangkat lunak dan sistem cerdas.',
+            'Meninjau tugas mahasiswa, implementasi kode sumber (codebase), dan ujian praktik sesuai standar akademik.',
+            'Mendukung operasional harian laboratorium, penyiapan materi, serta perawatan perangkat teknis.'
+          ],
+          competencies: ['Laboratory Procedures', 'Laboratory Safety', 'Student Mentoring', 'Problem Resolution']
+        },
+        {
+          id: 'exp-itpln-pmb',
+          category: 'outreach',
+          categoryLabel: 'Admisi & Komunikasi',
+          period: 'Apr 2025 – Sept 2025',
+          role: 'Telemarketer',
+          organization: 'ITPLN Marketing and Admissions Department',
+          location: 'Jakarta Barat, Indonesia',
+          summary:
+            'Melakukan konsultasi telepon bagi calon mahasiswa baru (PMB) terkait program studi, skema biaya kuliah, dan prosedur pendaftaran serta memantau data konversi.',
+          highlights: [
+            'Memberikan konsultasi via telepon kepada calon mahasiswa baru mengenai program studi, biaya kuliah, dan alur pendaftaran.',
+            'Melakukan tindak lanjut prospek (follow-up) secara konsisten untuk meningkatkan konversi pendaftar menjadi mahasiswa.',
+            'Mencatat setiap interaksi pada basis data admisi untuk mendukung pelacakan data kampanye PMB.'
+          ],
+          competencies: ['Strong Communication', 'Data Analysis', 'Time Management', 'Decision Making']
+        },
+        {
+          id: 'exp-itpln-edu',
+          category: 'education',
+          categoryLabel: 'Pendidikan Tinggi',
+          period: '2024 – 2028',
+          role: 'S1 Teknik Informatika',
+          organization: 'Institut Teknologi PLN (PLN Institute of Technology)',
+          location: 'Jakarta, Indonesia',
+          summary:
+            'Menempuh pendidikan sarjana Teknik Informatika dengan IPK 3.95 / 4.00 sambil aktif sebagai Asisten Laboratorium SEIC, tim PMB, dan kepanitiaan kampus.',
+          highlights: [
+            'Mencapai IPK 3.95 / 4.00 dengan keseimbangan capaian akademik dan keterlibatan aktif di kampus.',
+            'Berperan sebagai Asisten Laboratorium Software Engineering & Intelligent Computing.',
+            'Terlibat dalam kampanye penerimaan mahasiswa baru (PMB) dan berbagai kepanitiaan acara kampus.'
+          ],
+          competencies: ['Project Management', 'Data Analysis', 'Problem Resolution', 'Decision Making']
+        }
+      ];
+
+      /* ==================== DATA KARYA & INISIATIF UNGGULAN ==================== */
+      const initiativeItems = [
+        {
+          id: 'work-practicum-mentorship',
+          category: 'mentorship',
+          categoryLabel: 'Mentorship & Praktikum',
+          metric: '100+ Mahasiswa',
+          title: 'SEIC Practicum & Codebase Mentorship',
+          organization: 'Software Engineering & Intelligent Computing Lab · IT-PLN',
+          summary:
+            'Pendampingan praktikum rekayasa perangkat lunak dan sistem cerdas serta evaluasi implementasi kode dan ujian praktik mahasiswa.',
+          highlights: [
+            'Membimbing lebih dari 100 mahasiswa memahami alur kerja rekayasa perangkat lunak dan konsep sistem cerdas secara aplikatif.',
+            'Melakukan review terhadap tugas, kualitas implementasi kode, dan hasil ujian praktik dengan acuan standar akademik.',
+            'Membantu mahasiswa mengidentifikasi dan menyelesaikan kendala teknis selama sesi berlangsung.'
+          ],
+          competencies: ['Student Mentoring', 'Problem Resolution', 'Laboratory Procedures']
+        },
+        {
+          id: 'work-lab-operations',
+          category: 'mentorship',
+          categoryLabel: 'Operasional Lab',
+          metric: 'Modul & Perangkat',
+          title: 'Lab Module & Technical Environment Operations',
+          organization: 'SEIC Laboratory · Jakarta Barat',
+          summary:
+            'Koordinasi persiapan modul praktikum, penataan lingkungan kerja teknis, dan pemeliharaan perangkat laboratorium.',
+          highlights: [
+            'Menyiapkan dan menyelaraskan modul praktikum agar siap digunakan sebelum jadwal kelas dimulai.',
+            'Menerapkan prosedur keselamatan serta tata tertib laboratorium untuk menjaga keamanan dan ketertiban ruang kerja.',
+            'Mendukung kelancaran operasional rutin serta perawatan perangkat keras dan perangkat lunak lab.'
+          ],
+          competencies: ['Laboratory Safety', 'Laboratory Procedures', 'Project Management', 'Time Management']
+        },
+        {
+          id: 'work-pmb-conversion',
+          category: 'admissions',
+          categoryLabel: 'Admisi & Data Kampanye',
+          metric: 'PMB Outreach',
+          title: 'PMB Admissions Outreach & Conversion Tracking',
+          organization: 'Marketing & Admissions Department · IT-PLN',
+          summary:
+            'Konsultasi calon mahasiswa baru, tindak lanjut prospek pendaftaran, dan pencatatan basis data admisi untuk evaluasi kampanye.',
+          highlights: [
+            'Menyampaikan informasi program studi, skema biaya kuliah, dan prosedur pendaftaran secara jelas dan komunikatif.',
+            'Melakukan follow-up terstruktur terhadap calon pendaftar guna mendorong tingkat konversi pendaftaran.',
+            'Mengelola pencatatan interaksi di basis data admisi agar rekapitulasi dan pelacakan kampanye akurat.'
+          ],
+          competencies: ['Strong Communication', 'Data Analysis', 'Decision Making', 'Time Management']
+        },
+        {
+          id: 'work-data-evaluation',
+          category: 'data',
+          categoryLabel: 'Evaluasi & Data',
+          metric: 'IPK 3.95 / 4.00',
+          title: 'Academic Research & Data Analysis Workflow',
+          organization: 'S1 Teknik Informatika · Institut Teknologi PLN',
+          summary:
+            'Penerapan analisis data terstruktur, dokumentasi rapi berbasis standar MOS Word 2019, dan evaluasi proyek secara sistematis.',
+          highlights: [
+            'Mengolah dan mengevaluasi informasi serta data pendukung keputusan akademik dan operasional secara teliti.',
+            'Menyusun dokumentasi dan laporan terstruktur dengan standar Microsoft Office Specialist (Word 2019).',
+            'Menjaga ketepatan waktu dan prioritas kerja di tengah aktivitas perkuliahan, asistensi lab, dan kepanitiaan.'
+          ],
+          competencies: ['Data Analysis', 'Project Management', 'Decision Making']
+        }
+      ];
+
+      /* ==================== DATA KEAHLIAN INTERAKTIF ==================== */
+      const skillGroups = {
+        tech: {
+          banner:
+            'Fokus pada pengelolaan lingkungan laboratorium teknis, persiapan modul praktikum, evaluasi implementasi kode/tugas, analisis data, dan manajemen proyek.',
+          items: [
+            {
+              name: 'Laboratory Procedures',
+              desc: 'Penyusunan dan penerapan prosedur standar praktikum agar alur sesi lab berjalan terstruktur dan konsisten.'
+            },
+            {
+              name: 'Laboratory Safety',
+              desc: 'Penerapan standar keselamatan kerja dan pencegahan risiko di lingkungan laboratorium teknis.'
+            },
+            {
+              name: 'Data Analysis',
+              desc: 'Pengolahan, pencatatan, dan penelaahan data untuk evaluasi akademik maupun pelacakan kampanye.'
+            },
+            {
+              name: 'Project Management',
+              desc: 'Pengaturan tahapan kerja, modul, dan koordinasi tugas agar target selesai sesuai jadwal.'
+            },
+            {
+              name: 'Software & Intelligent Systems Practicum',
+              desc: 'Pendampingan praktik rekayasa perangkat lunak, sistem cerdas, serta peninjauan implementasi kode mahasiswa.'
+            }
+          ]
+        },
+        core: {
+          banner:
+            'Fokus pada bimbingan mahasiswa, komunikasi konsultatif, pemecahan masalah cepat, ketepatan manajemen waktu, serta pengambilan keputusan yang terukur.',
+          items: [
+            {
+              name: 'Student Mentoring',
+              desc: 'Membimbing 100+ mahasiswa dalam memahami konsep dan praktik teknis secara sabar dan terarah.'
+            },
+            {
+              name: 'Strong Communication',
+              desc: 'Menjelaskan informasi teknis, program studi, skema biaya, dan prosedur pendaftaran secara jelas.'
+            },
+            {
+              name: 'Problem Resolution',
+              desc: 'Mengidentifikasi hambatan teknis atau kendala mahasiswa dan merumuskan solusi praktis.'
+            },
+            {
+              name: 'Time Management',
+              desc: 'Menyeimbangkan jadwal kuliah, asistensi lab, evaluasi tugas, dan kegiatan kampus secara teratur.'
+            },
+            {
+              name: 'Decision Making',
+              desc: 'Menentukan prioritas dan langkah tindak lanjut berdasarkan data serta evaluasi situasi di lapangan.'
+            }
+          ]
+        }
+      };
+
+      /* ==================== STATE APLIKASI ==================== */
+      let currentExpFilter = 'all';
+      let currentWorkFilter = 'all';
+      let currentSkillFocus = 'tech';
+      let selectedSkillName = skillGroups.tech.items[0].name;
+
+      /* ==================== THEME TOGGLE (LIGHT / DARK) ==================== */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = 'Gelap';
+        } else {
+          htmlEl.classList.remove('dark');
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = 'Terang';
+        }
+        updateSpotlightColors(isDark);
+        try {
+          localStorage.setItem('sharira_bento_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      function updateSpotlightColors(isDark) {
+        document.querySelectorAll('.bento-card').forEach((card) => {
+          card.style.setProperty(
+            '--spotlight-color',
+            isDark ? 'rgba(90, 200, 250, 0.08)' : 'rgba(0, 113, 227, 0.065)'
+          );
+        });
+      }
+
+      (function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('sharira_bento_theme');
+        } catch (e) {}
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved ? saved === 'dark' : prefersDark);
+      })();
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(!htmlEl.classList.contains('dark'));
+      });
+
+      /* ==================== SPOTLIGHT HOVER MICRO-INTERACTION ==================== */
+      document.addEventListener('mousemove', (e) => {
+        const card = e.target.closest('.bento-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+
+      /* ==================== ANIMATED GPA & MENTEE COUNTERS ==================== */
+      function animateCounters() {
+        const gpaEl = document.getElementById('gpa-counter');
+        const menteeEl = document.getElementById('mentee-counter');
+        const duration = 900;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentGpa = (3.5 + eased * (3.95 - 3.5)).toFixed(2);
+          const currentMentee = Math.round(20 + eased * (100 - 20));
+
+          if (gpaEl) gpaEl.textContent = currentGpa;
+          if (menteeEl) menteeEl.textContent = String(currentMentee);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            if (gpaEl) gpaEl.textContent = '3.95';
+            if (menteeEl) menteeEl.textContent = '100';
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* ==================== RENDER PENGALAMAN & FILTER ==================== */
+      function renderExperience() {
+        const grid = document.getElementById('experience-grid');
+        const filtered =
+          currentExpFilter === 'all'
+            ? experienceItems
+            : experienceItems.filter((item) => item.category === currentExpFilter);
+
+        grid.innerHTML = filtered
+          .map(
+            (item, idx) => `
+          <article class="bento-card bento-interactive bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento hover:shadow-bento-hover dark:shadow-bento-dark p-6 flex flex-col justify-between space-y-5" style="animation-delay: ${idx * 60}ms;">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#0071E3]/10 text-[#0071E3] dark:text-[#5AC8FA] font-medium">
+                  ${item.categoryLabel}
+                </span>
+                <span class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">${item.period}</span>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-bold tracking-tight text-[#1D1D1F] dark:text-white">${item.role}</h3>
+                <p class="text-xs sm:text-sm font-medium text-[#3A3A3C] dark:text-[#D1D1D6] mt-0.5">${item.organization}</p>
+                <p class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">${item.location}</p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
+              <span class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">${item.highlights.length} poin tanggung jawab</span>
+              <button
+                type="button"
+                data-open-modal="exp:${item.id}"
+                class="open-detail-btn inline-flex items-center gap-1 text-xs font-semibold text-[#0071E3] dark:text-[#5AC8FA] hover:underline"
+              >
+                <span>Detail</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        updateSpotlightColors(htmlEl.classList.contains('dark'));
+      }
+
+      document.querySelectorAll('.exp-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          currentExpFilter = pill.getAttribute('data-exp-filter');
+          document.querySelectorAll('.exp-pill').forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', String(active));
+            p.className = active
+              ? 'exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] transition-all'
+              : 'exp-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all';
+          });
+          renderExperience();
+        });
+      });
+
+      /* ==================== RENDER KARYA & INISIATIF + FILTER ==================== */
+      function renderInitiatives() {
+        const grid = document.getElementById('initiatives-grid');
+        const filtered =
+          currentWorkFilter === 'all'
+            ? initiativeItems
+            : initiativeItems.filter((item) => item.category === currentWorkFilter);
+
+        grid.innerHTML = filtered
+          .map(
+            (item) => `
+          <article class="bento-card bento-interactive bg-white dark:bg-[#14161B] border border-black/[0.06] dark:border-white/[0.08] shadow-bento hover:shadow-bento-hover dark:shadow-bento-dark p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-[#3A3A3C] dark:text-[#D1D1D6]">
+                  ${item.categoryLabel}
+                </span>
+                <span class="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  ${item.metric}
+                </span>
+              </div>
+
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-[#1D1D1F] dark:text-white">${item.title}</h3>
+                <p class="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">${item.organization}</p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.competencies
+                  .slice(0, 2)
+                  .map(
+                    (c) =>
+                      `<span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#F5F5F7] dark:bg-white/[0.05] text-[#6E6E73] dark:text-[#A1A1A6]">${c}</span>`
+                  )
+                  .join('')}
+              </div>
+
+              <button
+                type="button"
+                data-open-modal="work:${item.id}"
+                class="open-detail-btn inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F5F5F7] dark:bg-white/[0.08] hover:bg-[#0071E3] hover:text-white text-[#1D1D1F] dark:text-white transition-all"
+              >
+                <span>Inspeksi</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        updateSpotlightColors(htmlEl.classList.contains('dark'));
+      }
+
+      document.querySelectorAll('.work-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          currentWorkFilter = pill.getAttribute('data-work-filter');
+          document.querySelectorAll('.work-pill').forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', String(active));
+            p.className = active
+              ? 'work-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#0071E3] text-white transition-all'
+              : 'work-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all';
+          });
+          renderInitiatives();
+        });
+      });
+
+      /* ==================== INTERACTIVE SKILL & LAB FOCUS SWITCHER ==================== */
+      function renderSkills() {
+        const group = skillGroups[currentSkillFocus];
+        const banner = document.getElementById('skill-focus-banner');
+        const container = document.getElementById('skill-pills-container');
+
+        banner.textContent = group.banner;
+
+        const hasSelectedInGroup = group.items.some((i) => i.name === selectedSkillName);
+        if (!hasSelectedInGroup && group.items.length > 0) {
+          selectedSkillName = group.items[0].name;
+        }
+
+        container.innerHTML = group.items
+          .map((item) => {
+            const isSelected = item.name === selectedSkillName;
+            return `
+              <button
+                type="button"
+                data-skill-name="${item.name}"
+                class="skill-pill px-3.5 py-2 rounded-full text-xs font-medium border transition-all active:scale-95 ${
+                  isSelected
+                    ? 'bg-[#0071E3] text-white border-[#0071E3] shadow-sm'
+                    : 'bg-[#F5F5F7] dark:bg-white/[0.05] text-[#1D1D1F] dark:text-[#E5E5EA] border-black/[0.06] dark:border-white/[0.08] hover:border-[#0071E3]/50'
+                }"
+              >
+                ${item.name}
+              </button>
+            `;
+          })
+          .join('');
+
+        const activeObj = group.items.find((i) => i.name === selectedSkillName) || group.items[0];
+        document.getElementById('selected-skill-title').textContent = activeObj.name;
+        document.getElementById('selected-skill-desc').textContent = activeObj.desc;
+
+        container.querySelectorAll('.skill-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedSkillName = btn.getAttribute('data-skill-name');
+            renderSkills();
+          });
+        });
+      }
+
+      document.querySelectorAll('.focus-switch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentSkillFocus = btn.getAttribute('data-focus');
+          document.querySelectorAll('.focus-switch').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'focus-switch px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#1D2027] text-[#1D1D1F] dark:text-white shadow-sm transition-all'
+              : 'focus-switch px-3.5 py-1.5 rounded-full text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-white transition-all';
+          });
+          renderSkills();
+        });
+      });
+
+      /* ==================== MODAL INSPEKSI DETAIL ==================== */
+      const modalEl = document.getElementById('detail-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalDoneBtn = document.getElementById('modal-done-btn');
+
+      function openDetailModal(key) {
+        const [type, id] = key.split(':');
+        const source =
+          type === 'exp'
+            ? experienceItems.find((i) => i.id === id)
+            : initiativeItems.find((i) => i.id === id);
+        if (!source) return;
+
+        document.getElementById('modal-tag').textContent =
+          type === 'exp' ? `${source.categoryLabel} · ${source.period}` : `${source.categoryLabel} · ${source.metric}`;
+        document.getElementById('modal-title').textContent = source.role || source.title;
+        document.getElementById('modal-subtitle').textContent =
+          source.location ? `${source.organization} — ${source.location}` : source.organization;
+
+        document.getElementById('modal-description').textContent = source.summary;
+
+        document.getElementById('modal-highlights').innerHTML = source.highlights
+          .map(
+            (h) => `
+          <li class="flex items-start gap-2.5 p-3 rounded-2xl bg-[#F5F5F7] dark:bg-white/[0.04]">
+            <span class="text-[#0071E3] dark:text-[#5AC8FA] font-mono text-xs mt-0.5">•</span>
+            <span>${h}</span>
+          </li>
+        `
+          )
+          .join('');
+
+        document.getElementById('modal-competencies').innerHTML = source.competencies
+          .map(
+            (c) => `
+          <span class="font-mono text-[11px] px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-white">
+            ${c}
+          </span>
+        `
+          )
+          .join('');
+
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDetailModal() {
+        modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.open-detail-btn');
+        if (trigger) {
+          openDetailModal(trigger.getAttribute('data-open-modal'));
+          return;
+        }
+        if (e.target === modalEl) {
+          closeDetailModal();
+        }
+      });
+
+      closeModalBtn.addEventListener('click', closeDetailModal);
+      modalDoneBtn.addEventListener('click', closeDetailModal);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+          closeDetailModal();
+        }
+      });
+
+      /* ==================== ONE-CLICK COPY & TOAST FEEDBACK ==================== */
+      let toastTimeout = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast-banner');
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2200);
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (e) {
+          copied = false;
+        }
+        document.body.removeChild(ta);
+        return copied;
+      }
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Teks';
+          const badge = btn.querySelector('.copy-badge');
+
+          copyTextFallback(val);
+          if (badge) {
+            const original = badge.textContent;
+            badge.textContent = 'Tersalin ✓';
+            setTimeout(() => {
+              badge.textContent = original;
+            }, 1800);
+          }
+          showToast(`${label} disalin: ${val}`);
+        });
+      });
+
+      /* ==================== INTERACTIVE CONTACT COMPOSER ==================== */
+      const contactForm = document.getElementById('contact-composer-form');
+      const contactConfirmation = document.getElementById('contact-confirmation');
+      const resetComposerBtn = document.getElementById('reset-composer-btn');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const email = document.getElementById('sender-email').value.trim();
+        const topic = document.getElementById('inquiry-topic').value;
+        const message = document.getElementById('sender-message').value.trim();
+
+        if (!name || !email || !message) return;
+
+        const subject = `[${topic}] Pesan dari ${name}`;
+        const body = `Nama: ${name}\nEmail: ${email}\nTopik: ${topic}\n\nPesan:\n${message}`;
+        const mailtoHref = `mailto:shariramaharani@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        document.getElementById('confirmation-summary').textContent =
+          `Terima kasih, ${name} (${email}). Pesan dengan topik "${topic}" telah disusun untuk dikirimkan ke shariramaharani@gmail.com.`;
+        document.getElementById('mailto-dispatch-link').setAttribute('href', mailtoHref);
+
+        contactForm.classList.add('hidden');
+        contactConfirmation.classList.remove('hidden');
+        showToast('Pesan siap dikirim ke email tujuan');
+      });
+
+      resetComposerBtn.addEventListener('click', () => {
+        contactForm.reset();
+        contactConfirmation.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      /* ==================== WAKTU WIB & TAHUN FOOTER ==================== */
+      function updateWIBClock() {
+        const clockEl = document.getElementById('live-wib-clock');
+        if (!clockEl) return;
+        try {
+          const formatter = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          clockEl.textContent = `${formatter.format(new Date())} WIB`;
+        } catch (e) {
+          clockEl.textContent = 'WIB';
+        }
+      }
+
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+      updateWIBClock();
+      setInterval(updateWIBClock, 15000);
+
+      /* ==================== INITIALIZATION ==================== */
+      animateCounters();
+      renderExperience();
+      renderInitiatives();
+      renderSkills();
+    })();
+  </script>
+</body>
+</html>
